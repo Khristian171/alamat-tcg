@@ -72,7 +72,7 @@ body.night{background:url(assets/bg-night.webp) center/cover no-repeat,linear-gr
 .tint.lift{background:#fff;mix-blend-mode:screen;opacity:.5}
 .lh{left:21.6%;top:11.3%;height:3.1%;padding:0 1.8cqw;border-radius:99px;border:.3cqw solid #f3e2bd;font-size:2.7cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 .3cqw .8cqw #000a;white-space:nowrap}
 #bar{display:contents}
-.fc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.fc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
 #zm[hidden]{display:none!important}
 #zm.tc{inset:0;right:auto;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000b;pointer-events:auto}
 #zm.tc .fc{--cw:min(86vw,440px)}
@@ -110,6 +110,13 @@ body[data-m=p] #lg{left:12px;top:120px;width:696px;height:420px;font-size:20px}
 .fc.lug0{outline:3px solid #4a8cff}.fc.lug1{outline:3px solid #ff5a4a}
 body[data-m=p] #mid{min-height:140px}body[data-m=p] #mid{padding-right:130px}
 body[data-m=p] #lug{right:8px;top:6px}body[data-m=p] #lug .fc{--cw:86px}body[data-m=p] #lug .slot{width:86px;height:120px}
+body[data-m=p] #hand .fc{touch-action:pan-x}
+.fc.dragging{opacity:.3}
+.fc.ghost{position:fixed!important;left:0;top:0;margin:0!important;transform-origin:0 0;filter:drop-shadow(0 10px 16px #000b);opacity:.95;z-index:60;pointer-events:none;transition:none!important}
+.dz{outline:3px dashed #7dff9a!important;outline-offset:-3px;box-shadow:0 0 14px 3px #7dff9a88!important}
+.dzh{outline:4px solid #7dff9a!important;background-color:#7dff9a33}
+#sac{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px dashed #ff6a4d;border-radius:12px;background:#3a0c0c;color:#ffd9d0;font-size:26px;font-weight:700;letter-spacing:2px;z-index:6;text-align:center}
+#sac small{font-size:15px;font-weight:400;letter-spacing:0}#sac[hidden]{display:none}
 #zm{position:fixed;right:14px;top:76px;z-index:30;pointer-events:none}#zm[hidden]{display:none}#zm .fc{--cw:min(380px,40vw)}
 
 .fc .art,.fc .noart{left:7.99%;top:9.88%;width:84.21%;height:54.26%}.fc.X .art{left:7.05%;top:10.08%;width:85.81%;height:49.80%}
@@ -127,7 +134,7 @@ body[data-m=p] #lug{right:8px;top:6px}body[data-m=p] #lug .fc{--cw:86px}body[dat
 </style></head><body class="day">
 <div id="stage">
 <div id="top"><div class="logo">ALAMAT<small>TCG</small></div><div class="set">Set 01 Prototype</div><div id="daypill"></div><div id="info"></div><button id="gear" onclick="tg()" title="Game log">&#9881;</button></div>
-<div id="s1" class="sd"></div><div id="mid"><b>BATTLEFIELD</b><div id="hint"></div><div id="rule"></div><div id="lug"></div></div><div id="s0" class="sd"></div>
+<div id="s1" class="sd"></div><div id="mid"><b>BATTLEFIELD</b><div id="hint"></div><div id="rule"></div><div id="lug"></div><div id="sac" hidden>SACRIFICE ZONE<br><small>Drop a Nilalang here to destroy it</small></div></div><div id="s0" class="sd"></div>
 <div id="hand"></div>
 <div id="bar"><div id="alay"></div><div id="btns"><button id="ph" onclick="clk('p')">Go to Atake</button><button id="end" onclick="clk('e')">End Turn</button></div></div>
 <div id="lg" hidden></div>
@@ -254,7 +261,7 @@ const PHN={al:"Alay",sum:"Mantala at Pagtawag",atk:"Atake"}; /* phase names: ren
 const HV=typeof matchMedia!=="undefined"&&matchMedia("(hover:hover)").matches;
 const DECK_SIZE=40; /* each player gets a random 40 from the DECK pool */
 const KAL=5; /* Kalasag per player: tune here */
-let lp=0,zt=0,tz,G,sel=null,pend=null,busy=false,uid=0,SPD=1,HUMAN=[true,false],resolver=null;
+let dg=null,dgEnd=0,lp=0,zt=0,tz,G,sel=null,pend=null,busy=false,uid=0,SPD=1,HUMAN=[true,false],resolver=null;
 const mk=k=>({...CARDS[k],k,id:++uid,dm:0,tmp:0,th:0,eq:[],sick:true,att:false});
 const nm=i=>i?"Opponent":"You",log=s=>{G.log.unshift(s);G.log.length=Math.min(G.log.length,40)};
 const pers=c=>G.day?c.d:c.ni;
@@ -319,17 +326,19 @@ function aiGuard(j,a,t,gd){const ea=eff(a).a,dies=ea-(eff(t).sk.has("Tibay")?1:0
 function aiBlock(j,a,bl){const ea=eff(a).a;let best=null,bs=0;for(const b of bl){const surv=ea-(eff(b).sk.has("Tibay")?1:0)<left(b),kill=eff(b).a-(eff(a).sk.has("Tibay")?1:0)>=left(a);
  const s=kill&&surv?3:surv?2:kill?1.5:(G.P[j].kal.length===0&&G.P[j].hp<=ea?1:0);if(s>bs){bs=s;best=b}}return best}
 function pay(i,c){const p=G.P[i];p.al-=cost(c);p.hand=p.hand.filter(x=>x!==c)}
-function playN(i,c){const p=G.P[i];if(cost(c)>p.al||p.f.length>=6)return false;pay(i,c);delete c.cd;c.cpt=0;const e=c.e;
- if(e&&HUMAN[i]&&canEmp(i,e)&&confirm(`Empower ${c.n}? Cost: ${e.x}.`)){emp(i,c,e)}p.f.push(c);c.sick=true;log(`${nm(i)} play ${c.n}.`);hook(c,"ent");{const L=G.lugar;if(L&&L.owner===i&&L.c.k==="ilog"&&G.day){p.hp=Math.min(20,p.hp+1);log("Ilog ng mga Engkanto restores 1 HP to "+nm(i)+" Katalonan.")}}return true}
+function playN(i,c,ep,victim){const p=G.P[i],e=c.e,sac=ep===true&&e&&e.k==="sac";if(cost(c)>p.al||p.f.length-(sac?1:0)>=6)return false;pay(i,c);delete c.cd;c.cpt=0;
+ if(ep===undefined){if(e&&HUMAN[i]&&canEmp(i,e)&&confirm(`Empower ${c.n}? Cost: ${e.x}.`))emp(i,c,e)}else if(ep===true&&e)emp(i,c,e,victim);
+ p.f.push(c);c.sick=true;log(`${nm(i)} play ${c.n}.`);hook(c,"ent");{const L=G.lugar;if(L&&L.owner===i&&L.c.k==="ilog"&&G.day){p.hp=Math.min(20,p.hp+1);log("Ilog ng mga Engkanto restores 1 HP to "+nm(i)+" Katalonan.")}}return true}
 function canEmp(i,e){const p=G.P[i];return e.k==="alay"?p.al>=3:e.k==="hp"?p.hp>3:e.k==="kal"?p.kal.length>0:e.k==="disc"?p.hand.length>1:p.f.length>0}
-function emp(i,c,e){const p=G.P[i];if(e.k==="hp")p.hp-=3;
+function canEmpPre(i,c,e){const p=G.P[i];return e.k==="alay"?p.al-cost(c)>=3:e.k==="hp"?p.hp>3:e.k==="kal"?p.kal.length>0:e.k==="disc"?p.hand.length>1:p.f.length>0}
+function emp(i,c,e,victim){const p=G.P[i];if(e.k==="hp")p.hp-=3;
  else if(e.k==="alay")p.al-=3;
  else if(e.k==="kal")p.hand.push(p.kal.pop());
  else if(e.k==="disc"){const d=p.hand.filter(x=>x!==c).sort((a,b)=>a.c-b.c)[0];p.hand=p.hand.filter(x=>x!==d);p.dis.push(d)}
- else{const v=p.f.slice().sort((a,b)=>eff(a).a+left(a)-eff(b).a-left(b))[0];v.dm=999;sweep()}
+ else{const v=victim||p.f.slice().sort((a,b)=>eff(a).a+left(a)-eff(b).a-left(b))[0];v.dm=999;sweep()}
  c.a+=e.a;c.h+=e.h;log(`${c.n} is empowered.`)}
 const ty=c=>c.t==="A"?"ally":({lakas:"ally",pagh:"any",apoy:"foe",wasak:"foe",proteksyon:"any",bilis:"ally",hangin:"cr",lupa:"ally",liwanag:"ally",dilim:"foe",pagpapala:"ally",pagpapahina:"foe",pagpigil:"foe",pagpapalakas:"ally",paglipat:"mv1",pagpapatawag:"sh"})[c.fx]||"none";
-function okT(pd,i,c){const t=pd.ty;return t==="ally"||t==="any"?i===0&&!(pd.c&&pd.c.t==="A"&&c.eq.length>0):t==="foe"?i===1&&!eff(c).nt:t==="cr"?i===0||!eff(c).nt:t==="mv1"?i===0&&c.dm>0:t==="mv2"?c!==pd.src&&(i===0||!eff(c).nt):t==="salin"?i===0&&c!==pd.sal:false}
+function okT(pd,i,c){const t=pd.ty;return t==="sac"?i===0:t==="ally"||t==="any"?i===0&&!(pd.c&&pd.c.t==="A"&&c.eq.length>0):t==="foe"?i===1&&!eff(c).nt:t==="cr"?i===0||!eff(c).nt:t==="mv1"?i===0&&c.dm>0:t==="mv2"?c!==pd.src&&(i===0||!eff(c).nt):t==="salin"?i===0&&c!==pd.sal:false}
 function fizz(i,c){const p=G.P[i],o=G.P[1-i],t=ty(c),vis=o.f.filter(x=>!eff(x).nt);
  if(c.t==="A"&&!p.f.some(x=>!x.eq.length))return p.f.length?"All your Nilalang already have an Anting-anting.":"You have no Nilalang.";
  if(c.fx==="pagbawi")return p.dis.some(x=>x.t==="N")?"":"You have no Nilalang in your discard pile.";
@@ -418,11 +427,14 @@ async function clk(k,id){if(lp){lp=0;return}if(G.over||busy||G.t!==0)return;cons
   if(pend&&pend.ty==="sh"){if(c.t==="N"&&c.c<=pend.lim&&p.f.length<6){cast(0,pend.c,c);pend=null;return render()}render();$("hint").textContent="Choose a Nilalang card in your Kamay to put into play for free.";return}
   if(cost(c)>p.al){$("hint").textContent="Not enough Alay.";return}
   {const z=c.t==="N"?"":fizz(0,c);if(z){$("hint").textContent=z;return}}
-  pend=null;if(c.t==="N"){const ok=playN(0,c);render();if(!ok)$("hint").textContent="Your field is full (max 6 Nilalang).";return}
+  pend=null;if(c.t==="N"){const e=c.e;let ep=false;
+   if(e&&canEmpPre(0,c,e)){ep=confirm(`Empower ${c.n}? Cost: ${fil(e.x)}.`);if(ep&&e.k==="sac"){pend={c,ty:"sac"};sel=null;return render()}}
+   const ok=playN(0,c,ep);render();if(!ok)$("hint").textContent="Your field is full (max 6 Nilalang).";return}
   if(ty(c)==="none"){cast(0,c,null);return render()}
   pend={c,ty:ty(c),lim:G.day?4:3};sel=null;return render()}
  if(k==="f"){const r=find(id);if(!r)return;
   if(pend){if(pend.sal){if(r.i===0&&r.c===pend.sal)pend=null;else if(r.i===0){useSal(0,pend.sal,r.c);pend=null}return render()}
+   if(pend.ty==="sac"){if(r.i===0){const cc=pend.c;pend=null;playN(0,cc,true,r.c)}return render()}
    if(pend.ty==="sh")return;
    if(pend.c&&pend.c.t==="A"&&r.i===0&&r.c.eq.length){$("hint").textContent=r.c.n+" already has an Anting-anting.";return}
    if(r.i===1&&eff(r.c).nt&&/foe|cr|mv2/.test(pend.ty)){$("hint").textContent=r.c.n+" cannot be targeted by Orasyon right now.";return}
@@ -445,7 +457,7 @@ function card(c,o={}){const f=o.f,e=f?eff(c):null,pe=x=>fil(typeof x==="string"?
  const nfs=Math.max(2.6,Math.min(5.4,41/(c.n.length*.77))),sfs=one>=3?one:Math.min(3.4,27/(lw*.78)),efs=ef.length>95?2.7:3.2;
  let st="";if(N){if(f)st=(e.sa&&!c.sau&&G.ph==="sum"&&own(c)===0)?"Salinlakas: tap to use":c.sick&&!e.sk.has("Mabilis")?"Summoned: waits a turn":c.att?"Has attacked":canAtk(c)?"Ready to attack":G.day?"Waits for Night":"Cannot attack";else st=c.e?"Empower: "+fil(c.e.x):`Cost ${cost(c)} Alay`}
  const lc=LAHI[c.lahi],lh=lc?`<span class="x lh" style="background:${lc};color:${ink(lc)}">${c.lahi}</span>`:"",gem=lc?`<em class="gm" style="background:${lc}"></em>`:"";
- return`<div class="fc ${N?"N":"X"} ${c.t} ${o.cls||""}" style="${lc?"--lahi:"+lc+";":""}${o.st||""}" onclick="clk('${o.k}',${c.id})" oncontextmenu="return false" onmouseenter="HV&&zm(${c.id})" onmouseleave="HV&&zm(0)" ontouchstart="lp=0;clearTimeout(tz);tz=setTimeout(()=>{lp=1;zm(${c.id})},450)" ontouchend="clearTimeout(tz)" ontouchmove="clearTimeout(tz)">
+ return`<div class="fc ${N?"N":"X"} ${c.t} ${o.cls||""}" style="${lc?"--lahi:"+lc+";":""}${o.st||""}" data-id="${c.id}"${o.dd?` data-d="${o.dd}"`:""}${o.s!==undefined?` data-s="${o.s}"`:""} onclick="ck('${o.k}',${c.id})" oncontextmenu="return false" onmouseenter="HV&&zm(${c.id})" onmouseleave="HV&&zm(0)" ontouchstart="lp=0;clearTimeout(tz);tz=setTimeout(()=>{lp=1;zm(${c.id})},450)" ontouchend="clearTimeout(tz)" ontouchmove="clearTimeout(tz)">
 ${N?'<i class="x noart">ART</i>':'<img class="bg" alt="" src="assets/bg-o.webp">'}<img class="art" alt="" src="assets/art/${c.k}.webp" onerror="this.remove()"><img class="fr" alt="" src="assets/frame-${N?"n":"o"}.webp">${lc?`<i class="x tint" style="background:${lc}"></i>${lm(lc)>215?`<i class="x tint lift"></i>`:""}`:""}
 ${lh}<b class="x cost">${cost(c)}</b><b class="x nm" style="font-size:${nfs}cqw">${c.n}</b>
 <span class="x ty"><b>${gem}${c.an?"ANITO":N?"NILALANG":c.t==="O"?"ORASYON":c.t==="L"?"LUGAR":"ANTING"}</b><i>${c.an?"Spirit":N?"Creature":c.t==="O"?"Spell":c.t==="L"?"Sacred Place":"Amulet"}</i></span>
@@ -453,7 +465,7 @@ ${lh}<b class="x cost">${cost(c)}</b><b class="x nm" style="font-size:${nfs}cqw"
 <span class="x ph dh">ARAW</span><div class="x pb db">${pe(c.d)}</div><span class="x ph nh">GABI</span><div class="x pb nb">${pe(c.ni)}</div>
 <i class="x pn pd ${on?"on":"off"}"></i><i class="x pn pg ${on?"off":"on"}"></i>
 ${N?`<b class="x orb atk">${f?e.a:c.a}<small>${FIL?"ATAKE":"ATK"}</small></b><b class="x orb hpv">${f?left(c):c.h}<small>${FIL?"BUHAY":"HP"}</small></b><div class="x st">${st}</div>`:""}</div>`}
-function zm(id){const z=$("zm");if(!id){z.hidden=true;lp=0;return}let c=null,fl=false;
+function zm(id){const z=$("zm");if(!id){z.hidden=true;lp=0;return}if(dg&&dg.on)return;let c=null,fl=false;
  for(const p of G.P){const a=p.f.find(x=>x.id===id);if(a){c=a;fl=true;break}}
  if(!c)c=G.P[0].hand.find(x=>x.id===id);if(!c&&G.lugar&&G.lugar.c.id===id)c=G.lugar.c;if(!c)return;z.className=HV?"hv":"tc";z.onclick=HV?null:()=>{if(Date.now()-zt>500)zm(0)};zt=Date.now();z.innerHTML=card(c,{f:fl,k:"z"});z.hidden=false}
 function half(i){const p=G.P[i];
@@ -462,29 +474,82 @@ function half(i){const p=G.P[i];
   if(i===0&&sel===c)x="sel";else if(i===0&&G.t===0&&G.ph==="atk"&&!pend&&canAtk(c))x="ok";
   else if(pend&&pend.ty!=="sh"&&okT(pend,i,c))x="tgt";
   else if(sel&&i===1&&G.ph==="atk"&&targets(0,sel).f.includes(c))x="tgt";else if(c.sick&&i===0)x="sick";
-  return card(c,{f:1,k:"f",cls:x})});
+  return card(c,{f:1,k:"f",cls:x,dd:i===0?"f":"",s:i})});
  while(cs.length<6)cs.push('<div class="slot"></div>');
  const hp=Math.max(0,p.hp);
  return`<div class="dk"><img src="assets/card-back.webp" alt=""><b>Deck</b><span>${p.deck.length} cards</span></div>
 <div class="ip"><b>${nm(i)}</b> <i>Katalonan</i><span class="hv">&#10084; ${hp}</span><small>Kalasag: ${p.kal.length} &bull; Alay: ${p.al}/${p.max} &bull; Kamay: ${p.hand.length} &bull; Deck: ${p.deck.length}</small></div>
 <div class="zn"><b class="zt">NILALANG ZONE</b><div class="sl">${cs.join("")}</div></div>
-<div class="hpn${tg?" tgt":""}" onclick="clk('k',${i})"><b>KATALONAN</b><span class="hpt">${fil("HP")}: ${hp}</span><div class="ks">${BK.repeat(p.kal.length)||"<small>No Kalasag</small>"}</div></div>`}
+<div class="hpn${tg?" tgt":""}" onclick="ck('k',${i})" data-i="${i}"><b>KATALONAN</b><span class="hpt">${fil("HP")}: ${hp}</span><div class="ks">${BK.repeat(p.kal.length)||"<small>No Kalasag</small>"}</div></div>`}
 function fit(){if(typeof innerWidth==="undefined")return;const st=$("stage");if(!st||!st.style)return;
  const pt=innerHeight>innerWidth*1.1;document.body.dataset.m=pt?"p":"l";
  if(pt){const s=innerWidth/720;st.style.cssText=`width:720px;height:${innerHeight/s}px;transform:scale(${s});left:0;top:0`}
  else{const s=Math.min(innerWidth/1672,innerHeight/941);st.style.cssText=`width:1672px;height:941px;transform:scale(${s});left:${(innerWidth-1672*s)/2}px;top:${(innerHeight-941*s)/2}px`}}
 function tg(){const l=$("lg");l.hidden=!l.hidden}
-function render(){fit();$("lug").innerHTML=G.lugar?card(G.lugar.c,{k:"l",cls:"lug"+G.lugar.owner}):'<div class="slot"></div>';$("zm").hidden=true;document.body.className=G.day?"day":"night";
+function render(){fit();$("sac").hidden=!(pend&&pend.ty==="sac");$("lug").innerHTML=G.lugar?card(G.lugar.c,{k:"l",cls:"lug"+G.lugar.owner}):'<div class="slot"></div>';$("zm").hidden=true;document.body.className=G.day?"day":"night";
  const p0=G.P[0],ph=["al","sum","atk"].map(k=>k===G.ph?"<b>"+PHN[k]+"</b>":PHN[k]).join(" &bull; ");
  $("daypill").innerHTML=G.day?"&#9728; Day":"&#9790; Night";
  $("info").innerHTML=`&#9733; ${G.day?"ARAW (Day)":"GABI (Night)"} &ndash; Round ${G.round} <small>(flips in ${G.left})</small><br><small>${nm(G.t)}: ${ph}</small>`;
  $("s1").innerHTML=half(1);$("s0").innerHTML=half(0);
  const hd=p0.hand,n=hd.length,ov=n>1?Math.max(0,(n*150-830)/(n-1)):0;
- $("hand").innerHTML=hd.map((c,i)=>{const k=i-(n-1)/2;return card(c,{k:"h",cls:c===(pend&&pend.c)?"sel":(pend&&pend.ty==="sh"&&c.t==="N"&&c.c<=pend.lim)?"ok":(cost(c)>p0.al||G.ph!=="sum")?"cant":"",st:`--r:${(k*3).toFixed(1)}deg;--y:${(Math.abs(k)*7).toFixed(0)}px;margin-left:${i?-ov:0}px`})}).join("");
+ $("hand").innerHTML=hd.map((c,i)=>{const k=i-(n-1)/2;return card(c,{k:"h",dd:"h",cls:c===(pend&&pend.c)?"sel":(pend&&pend.ty==="sh"&&c.t==="N"&&c.c<=pend.lim)?"ok":(cost(c)>p0.al||G.ph!=="sum")?"cant":"",st:`--r:${(k*3).toFixed(1)}deg;--y:${(Math.abs(k)*7).toFixed(0)}px;margin-left:${i?-ov:0}px`})}).join("");
  $("alay").innerHTML=`<svg viewBox="0 0 24 32"><path d="M12 0C12 8 3 12 3 22a9 9 0 0018 0c0-5-3-8-4-12-2 3-3 4-5 4 1-5 1-9 0-14z" fill="#f3a21d"/></svg>Alay<br><span>${p0.al}/${p0.max}</span>`;
- $("hint").textContent=(G.over?"":busy||G.t!==0?"Opponent is playing...":pend?(pend.ty==="sh"?"Choose a Nilalang card in your Kamay to put into play for free.":pend.ty==="mv1"?"Choose your damaged Nilalang to move damage from.":pend.ty==="mv2"?"Choose the Nilalang that takes the damage.":"Choose a target (click the card again to cancel)."):G.ph==="al"?`${PHN.al}: press Collect ${PHN.al} to draw a card and gain Alay.`:G.ph==="sum"?`${PHN.sum}: play your cards, then press Go to ${PHN.atk}.`:sel?"Click the opponent's Katalonan or a highlighted creature to attack.":`${PHN.atk}: click a glowing creature to attack, or End Turn.`).replace(/click/g,HV?"click":"tap").replace(/Click/g,HV?"Click":"Tap");
+ $("hint").textContent=(G.over?"":busy||G.t!==0?"Opponent is playing...":pend?(pend.ty==="sac"?"Sacrifice: choose one of your Nilalang to destroy (click it, or drag it onto the Sacrifice zone). Click the card in your Kamay again to cancel.":pend.ty==="sh"?"Choose a Nilalang card in your Kamay to put into play for free.":pend.ty==="mv1"?"Choose your damaged Nilalang to move damage from.":pend.ty==="mv2"?"Choose the Nilalang that takes the damage.":"Choose a target (click the card again to cancel)."):G.ph==="al"?`${PHN.al}: press Collect ${PHN.al} to draw a card and gain Alay.`:G.ph==="sum"?`${PHN.sum}: play your cards, then press Go to ${PHN.atk}.`:sel?"Click the opponent's Katalonan or a highlighted creature to attack.":`${PHN.atk}: click a glowing creature to attack, or End Turn.`).replace(/click/g,HV?"click":"tap").replace(/Click/g,HV?"Click":"Tap");
  $("rule").textContent=(G.day?"Day: only Sinag and Walang-Takot attack. Only Panangga defend.":PANANGGA_ONLY?"Night: everyone attacks. Only Panangga defend.":"Night: everyone attacks and defends.")+(HV?"":" Press and hold a card to zoom.");
  $("end").disabled=busy||G.t!==0||G.over;$("ph").disabled=busy||G.t!==0||G.over||G.ph==="atk";$("ph").textContent=G.ph==="al"?"Collect "+PHN.al:"Go to "+PHN.atk;
  $("lg").innerHTML=G.log.map(s=>"<div>"+s+"</div>").join("")}
-if(typeof window!=="undefined"&&typeof process==="undefined"){addEventListener("resize",fit);newGame()}
+const ck=(...a)=>{if(Date.now()-dgEnd<200)return;return clk(...a)};
+function dropRule(d,t){const p=G.P[0];
+ if(d.kind==="f"){const c=p.f.find(x=>x.id===d.id);if(!c)return null;
+  if(pend&&pend.ty==="sac")return t.kind==="sac"?()=>clk("f",c.id):null;
+  if(pend)return null;
+  if(G.ph==="atk"&&canAtk(c)){const T=targets(0,c);
+   if(t.kind==="c"&&t.side===1){const v=G.P[1].f.find(x=>x.id===t.id);return v&&T.f.includes(v)?()=>{sel=c;return clk("f",t.id)}:null}
+   if(t.kind==="k"&&t.side===1)return T.k?()=>{sel=c;return clk("k",1)}:null;
+   return null}
+  if(G.ph==="sum"&&eff(c).sa&&!c.sau&&t.kind==="c"&&t.side===0&&t.id!==c.id)return async()=>{await clk("f",c.id);if(pend&&pend.sal===c)await clk("f",t.id)};
+  return null}
+ if(d.kind==="h"){const c=p.hand.find(x=>x.id===d.id);if(!c||pend||G.ph!=="sum")return null;
+  const play=async nx=>{await clk("h",c.id);if(nx&&pend&&pend.c===c)await nx()};
+  const cr=t.kind==="c"?G.P[t.side].f.find(x=>x.id===t.id):null;
+  if(c.t==="N")return t.kind==="z"&&t.side===0?()=>play():null;
+  if(c.t==="L")return t.kind==="lug"||t.kind==="mid"?()=>play():null;
+  const y=ty(c);
+  if(y==="none")return(t.kind==="z"&&t.side===0)||t.kind==="mid"||t.kind==="lug"?()=>play():null;
+  if(y==="sh")return t.kind==="z"&&t.side===0?()=>play():null;
+  if(y==="any"&&t.kind==="k"&&t.side===0)return()=>play(()=>clk("k",0));
+  if(cr&&okT({ty:y,c},t.side,cr))return()=>play(()=>clk("f",cr.id));
+  return null}
+ return null}
+function tgtAt(u){const q=s=>u&&u.closest?u.closest(s):null;let x;
+ if(x=q(".fc[data-s]"))return{kind:"c",id:+x.dataset.id,side:+x.dataset.s};
+ if(x=q(".hpn"))return{kind:"k",side:+x.dataset.i};
+ if(q("#lug"))return{kind:"lug"};if(q("#sac"))return{kind:"sac"};
+ if(x=q(".zn")){const s=x.closest(".sd");return{kind:"z",side:s&&s.id==="s0"?0:1}}
+ if(q("#mid"))return{kind:"mid"};return{kind:"none"}}
+function markDZ(d){const m=(el,t)=>{if(el&&dropRule(d,t))el.classList.add("dz")};
+ document.querySelectorAll(".fc[data-s]").forEach(el=>m(el,{kind:"c",id:+el.dataset.id,side:+el.dataset.s}));
+ document.querySelectorAll(".hpn").forEach(el=>m(el,{kind:"k",side:+el.dataset.i}));
+ m(document.querySelector("#s0 .zn"),{kind:"z",side:0});m($("lug"),{kind:"lug"});m($("mid"),{kind:"mid"});if(!$("sac").hidden)m($("sac"),{kind:"sac"})}
+const CLN=["onclick","onmouseenter","onmouseleave","ontouchstart","ontouchend","ontouchmove","oncontextmenu","data-d","data-s","data-id"];
+function dgStart(){const d=dg,r=d.el.getBoundingClientRect(),g=d.el.cloneNode(true);CLN.forEach(a=>g.removeAttribute(a));
+ g.className=g.className.replace(/\b(ok|sel|tgt|sick|cant|dz|dzh)\b/g,"")+" ghost";g.style.cssText=`--cw:${r.width}px;width:${r.width}px`;
+ document.body.appendChild(g);d.g=g;d.w=r.width;d.h=r.height;d.on=true;d.el.classList.add("dragging");clearTimeout(tz);zm(0);markDZ(d)}
+function dgMove(e){const d=dg;d.g.style.transform=`translate(${e.clientX-d.w/2}px,${e.clientY-d.h*0.4}px)`;
+ const u=document.elementFromPoint(e.clientX,e.clientY),z=u&&u.closest?u.closest(".dz"):null;document.querySelectorAll(".dzh").forEach(x=>x.classList.remove("dzh"));if(z)z.classList.add("dzh")}
+function dgDone(d){if(d.g)d.g.remove();d.el.classList.remove("dragging");document.querySelectorAll(".dz,.dzh").forEach(x=>x.classList.remove("dz","dzh"))}
+async function dropOn(d,u){const rule=dropRule(d,tgtAt(u));
+ if(!rule){render();$("hint").textContent=d.kind==="h"&&G.ph!=="sum"?`Cards are played in ${PHN.sum}.`:d.kind==="f"&&G.ph!=="atk"&&!(pend&&pend.ty==="sac")?`Attacks happen in ${PHN.atk}.`:"You cannot drop that there.";return}
+ await rule()}
+function initDnD(){
+ document.addEventListener("pointerdown",e=>{if(e.button>0||dg)return;const el=e.target.closest?e.target.closest(".fc[data-d]"):null;if(!el||!G||G.over||busy||G.t!==0||resolver)return;
+  dg={el,id:+el.dataset.id,kind:el.dataset.d,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId}});
+ document.addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.pid)return;
+  if(!dg.on){const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.hypot(dx,dy)<10)return;
+   if(e.pointerType==="touch"&&dg.kind==="h"&&document.body.dataset.m==="p"&&Math.abs(dx)>Math.abs(dy)){dg=null;return}dgStart()}
+  dgMove(e)});
+ document.addEventListener("pointerup",e=>{if(!dg||e.pointerId!==dg.pid)return;const d=dg;dg=null;if(!d.on)return;d.g.style.display="none";
+  const u=document.elementFromPoint(e.clientX,e.clientY);dgDone(d);dgEnd=Date.now();dropOn(d,u)});
+ document.addEventListener("pointercancel",e=>{if(!dg||e.pointerId!==dg.pid)return;const d=dg;dg=null;if(d.on)dgDone(d)})}
+if(typeof window!=="undefined"&&typeof process==="undefined"){addEventListener("resize",fit);initDnD();newGame()}
 </script></body></html>
