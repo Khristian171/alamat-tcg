@@ -70,7 +70,7 @@ function mmHow(i=MM.how){MM.how=i;const p=HOW[i];
  return`<div class="mmw"><div class="mmh">How to Play</div><div class="mmp mmhow"><div class="mmht">${i+1}/${HOW.length} &middot; ${p[0]}</div><div class="mmhb">${p[1]}</div></div>
 <div class="mmbtns mmnav">${mmBtn("&larr; Previous",`mmHowGo(${i-1})`,"",i===0)}${mmBtn("Next &rarr;",`mmHowGo(${i+1})`,"",i===HOW.length-1)}</div><div class="mmbtns">${mmBtn("Back","mmBack()")}</div></div>`}
 function mmHowGo(i){MM.how=i;$("mm").innerHTML=mmHow(i)}
-const CREDITS="Alamat TCG is a prototype card game inspired by Philippine mythology and folklore.<br><br>Many of these beings come from living traditions. Card names and portrayals are pending cultural review, and some figures (such as the anito) are honored ancestral spirits.<br><br><b>Design, art and development:</b> (add your team here)<br><b>Sound and music:</b> coming soon<br><br>Baybayin, Kalasag, Alay, Atake and the other game terms are used for flavor and are being checked with Filipino speakers.";
+const CREDITS="Alamat TCG is a card game inspired by Philippine mythology and folklore.<br><br>Many of these beings come from living traditions. Card names and portrayals are pending cultural review, and some figures (such as the anito) are honored ancestral spirits.<br><br><b>Design, art and development:</b>Khristian<br><b>Sound and music:</b> coming soon<br><br>Baybayin, Kalasag, Alay, Atake and the other game terms are used for flavor and are being checked with Filipino speakers.";
 function mmCredits(){return`<div class="mmw"><div class="mmh">Credits</div><div class="mmp mmhb">${CREDITS}</div><div class="mmbtns">${mmBtn("Back","mmBack()","pri")}</div></div>`}
 
 /* ---------- actions ---------- */
