@@ -41,8 +41,7 @@ function layer(g,part,n,color,back){const id=id2(part,n)+(part==="hair"?(back?"-
  b.globalCompositeOperation="destination-in";b.drawImage(r.img,0,0,KW,KH);if(m.state===1)b.drawImage(m.img,0,0,KW,KH);
  if(m.state===1){g.drawImage(r.img,0,0,KW,KH)}g.drawImage(KBUF,0,0)}
 function katDraw(cv,head){const g=cv.getContext("2d"),k=KAT;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
- if(head)g.setTransform(cv.width/AVATAR.s,0,0,cv.width/AVATAR.s,-AVATAR.x*cv.width/AVATAR.s,-AVATAR.y*cv.width/AVATAR.s);else g.setTransform(cv.width/KW,0,0,cv.height/KH,0,0);
- layer(g,"hair",k.hair,k.hairc,true);layer(g,"body",k.body,k.skin);
+
  
  if(k.beard)layer(g,"beard",k.beard,k.hairc);
  layer(g,"outfit",k.outfit);layer(g,"hair",k.hair,k.hairc,false);
