@@ -181,3 +181,31 @@ body[data-m=p] #decksbtn{position:static;font-size:22px;padding:8px 14px}
 @media (orientation:portrait){#mm::before,#mm::after{opacity:.18;width:40vw}}
 @media (max-height:520px){.mmlogo{font-size:44px}.mmsub{margin:6px 0 12px}.mmbtns{gap:6px}#mm button{padding:9px 14px;font-size:17px}}
 @media (max-height:520px) and (orientation:landscape){.mmw{width:min(92vw,640px);padding:10px 0}.mmw:not(.mmsm) .mmbtns:not(.mmnav){display:grid;grid-template-columns:1fr 1fr}.mmw .mmbtns .pri{grid-column:1/-1}.mmver{display:none}.mmh{font-size:24px;margin-bottom:6px}}
+
+/* ---------- Katalonan customization ---------- */
+.kav{float:left;width:56px;height:56px;margin-right:10px;border-radius:50%;border:2px solid #c99a3a;background:#2a1608}
+.mmw.kat{width:min(96vw,860px)}.kgrid{display:flex;gap:14px;align-items:flex-start}
+.kprev{flex:1;background:radial-gradient(circle at 50% 30%,#6b4a2a,#1a0f08);border:2px solid #a8782a;border-radius:14px}.kprev canvas{display:block;width:100%;max-height:68vh;object-fit:contain}
+.kgrid .mmp{width:330px;max-height:68vh;overflow:auto}
+.kname{width:100%;background:#1a0f08;color:#f6ead6;border:1px solid #a8782a;border-radius:8px;padding:10px;font:16px Georgia,serif;margin-bottom:12px}
+.krow{display:flex;align-items:center;gap:8px;margin-top:8px}.krow span{flex:1}.krow b{width:46px;text-align:center}
+#mm .krow button{padding:4px 16px;font-size:20px}
+.ksw{display:flex;flex-wrap:wrap;gap:8px}#mm .ksw button{width:32px;height:32px;padding:0;border-radius:50%}#mm .ksw button.on{outline:3px solid #fff}
+@media (orientation:portrait){.kgrid{flex-direction:column;align-items:stretch}.kprev canvas{max-height:34vh}.kgrid .mmp{width:auto;max-height:30vh}.mmw.kat{padding:8px 0}}
+
+/* ---------- main menu layout; art: assets/menu-bg.png and assets/menu-bg-portrait.png ---------- */
+#mm.hm{background:url(../assets/menu-bg.png) center/cover no-repeat,linear-gradient(#4a78b8 0%,#c98a52 55%,#2a1608 100%);overflow:hidden}
+#mm.hm::before,#mm.hm::after{display:none}
+.home{position:relative;width:100%;height:100%}
+.hchar{position:absolute;left:50%;bottom:0;height:88%;max-width:100%;object-fit:contain;transform:translateX(-50%);pointer-events:none}
+.htitle{position:absolute;right:4vw;top:4vh;text-align:center}
+#mm .hprof{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:40px}
+.hprof canvas{width:54px;height:54px;border-radius:50%;background:#2a1608;border:2px solid #c99a3a}
+.hplay{position:absolute;left:4vw;bottom:110px;width:min(34vw,340px);display:flex;flex-direction:column;gap:10px}
+#mm .hplay .big{font-size:42px;padding:22px;letter-spacing:6px;text-transform:uppercase}
+.hbar{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+#mm .hbar button{font-size:16px;padding:14px 16px;min-width:110px}
+@media (orientation:portrait){#mm.hm{background-image:url(../assets/menu-bg-portrait.png),linear-gradient(#4a78b8 0%,#c98a52 55%,#2a1608 100%)}
+.htitle{left:0;right:0;top:92px}.hchar{height:56%;bottom:22%}.hplay{left:8vw;width:84vw;bottom:136px}
+.hbar{left:8px;right:8px;bottom:8px;flex-wrap:wrap;justify-content:center}#mm .hbar button{flex:1 1 30%;min-width:0;padding:12px 4px;font-size:14px}}
+@media (orientation:landscape) and (max-height:520px){.htitle{font-size:40px}.hplay{bottom:70px}#mm .hplay .big{font-size:26px;padding:10px}#mm .hplay button{padding:9px}#mm .hbar button{padding:8px 10px;min-width:0;font-size:13px}}
