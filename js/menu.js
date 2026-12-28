@@ -35,14 +35,14 @@ function mmClose(){$("mm").hidden=true;paused=false}
 function mmReturn(){if(MM.ret){const r=MM.ret;MM.ret=null;$("mm").hidden=false;mmScreen(r)}}
 function mmBack(){mmScreen(MM.base||"main")}
 function mmScreen(n){MM.screen=n;if(n==="main"||n==="pause")MM.base=n;if(n==="how")MM.how=0;
- const f={main:mmMain,pause:mmPause,play:mmPlay,settings:mmSettings,how:mmHow,credits:mmCredits}[n]||mmMain;
- $("mm").className=n==="pause"?"pz":"";$("mm").innerHTML=f()}
+ const f={main:mmMain,pause:mmPause,play:mmPlay,settings:mmSettings,how:mmHow,credits:mmCredits,kat:mmKat}[n]||mmMain;
+ $("mm").className=n==="pause"?"pz":n==="main"?"hm":"";$("mm").innerHTML=f();if(typeof katPaint==="function")katPaint()}
 const mmBtn=(label,act,cls="",dis=false,note="")=>`<button class="${cls}"${dis?" disabled":""} onclick="${act}">${label}${note?`<small>${note}</small>`:""}</button>`;
-function mmMain(){const lv=live(),sv=!lv&&hasSave();
- return`<div class="mmw"><div class="mmlogo">ALAMAT<small>TCG</small></div><div class="mmsub">Mga Anito ng Kapuluan &middot; Set 01 &ndash; Unang Alamat</div><div class="mmbtns">
-${lv?mmBtn("Resume game","mmClose()","pri"):sv?mmBtn("Continue saved game","mmContinue()","pri"):""}
-${mmBtn(lv?"New game":"Play","mmScreen('play')",lv||sv?"":"pri")}${mmBtn("Decks","mmDecks()")}${mmBtn("My Katalonan","",``,true,"soon")}
-${mmBtn("How to Play","mmScreen('how')")}${mmBtn("Settings","mmScreen('settings')")}${mmBtn("Credits","mmScreen('credits')")}</div><div class="mmver">Prototype build</div></div>`}
+function mmMain(){const lv=live(),sv=!lv&&hasSave(),nm=typeof KAT!=="undefined"&&KAT.name?esc(KAT.name):"Katalonan";
+ return`<div class="home"><button class="hprof" onclick="mmScreen('kat')"><canvas data-kat="head" width="128" height="128"></canvas><span>${nm}</span></button>
+<div class="htitle mmlogo">ALAMAT<small>TCG</small></div><canvas class="hchar" data-kat="full" width="700" height="900"></canvas>
+<div class="hplay">${lv?mmBtn("Resume game","mmClose()","pri"):sv?mmBtn("Continue saved game","mmContinue()","pri"):""}${mmBtn(lv?"New game":"Play","mmScreen('play')",lv||sv?"":"pri big")}</div>
+<div class="hbar">${mmBtn("Collection","mmDecks()")}${mmBtn("Character","mmScreen('kat')")}${mmBtn("How to Play","mmScreen('how')")}${mmBtn("Settings","mmScreen('settings')")}${mmBtn("Credits","mmScreen('credits')")}</div></div>`}
 function mmPause(){return`<div class="mmw mmsm"><div class="mmh">Paused</div><div class="mmbtns">
 ${mmBtn("Resume","mmClose()","pri")}${mmBtn("Game log","mmLog()")}${mmBtn("How to Play","mmScreen('how')")}${mmBtn("Settings","mmScreen('settings')")}
 ${mmBtn("Concede","mmConcede()")}${mmBtn("Main menu","mmScreen('main')")}</div></div>`}
@@ -70,7 +70,7 @@ function mmHow(i=MM.how){MM.how=i;const p=HOW[i];
  return`<div class="mmw"><div class="mmh">How to Play</div><div class="mmp mmhow"><div class="mmht">${i+1}/${HOW.length} &middot; ${p[0]}</div><div class="mmhb">${p[1]}</div></div>
 <div class="mmbtns mmnav">${mmBtn("&larr; Previous",`mmHowGo(${i-1})`,"",i===0)}${mmBtn("Next &rarr;",`mmHowGo(${i+1})`,"",i===HOW.length-1)}</div><div class="mmbtns">${mmBtn("Back","mmBack()")}</div></div>`}
 function mmHowGo(i){MM.how=i;$("mm").innerHTML=mmHow(i)}
-const CREDITS="Alamat TCG is a card game inspired by Philippine mythology and folklore.<br><br>Many of these beings come from living traditions. Card names and portrayals are pending cultural review, and some figures (such as the anito) are honored ancestral spirits.<br><br><b>Design, art and development:</b>Khristian<br><b>Sound and music:</b> coming soon<br><br>Baybayin, Kalasag, Alay, Atake and the other game terms are used for flavor and are being checked with Filipino speakers.";
+const CREDITS="Alamat TCG is a prototype card game inspired by Philippine mythology and folklore.<br><br>Many of these beings come from living traditions. Card names and portrayals are pending cultural review, and some figures (such as the anito) are honored ancestral spirits.<br><br><b>Design, art and development:</b> (add your team here)<br><b>Sound and music:</b> coming soon<br><br>Baybayin, Kalasag, Alay, Atake and the other game terms are used for flavor and are being checked with Filipino speakers.";
 function mmCredits(){return`<div class="mmw"><div class="mmh">Credits</div><div class="mmp mmhb">${CREDITS}</div><div class="mmbtns">${mmBtn("Back","mmBack()","pri")}</div></div>`}
 
 /* ---------- actions ---------- */

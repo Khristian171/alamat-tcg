@@ -58,7 +58,7 @@ function half(i){const p=G.P[i];
  while(cs.length<6)cs.push('<div class="slot"></div>');
  const hp=Math.max(0,p.hp);
  return`<div class="dk"><img src="assets/card-back.webp" alt=""><b>Deck</b><span>${p.deck.length} cards</span></div>
-<div class="ip"><b>${nm(i)}</b> <i>Katalonan</i><span class="hv">&#10084; ${hp}</span><small>Kalasag: ${p.kal.length} &bull; Alay: ${p.al}/${p.max} &bull; Kamay: ${p.hand.length} &bull; Deck: ${p.deck.length}</small></div>
+<div class="ip">${i===0?'<canvas class="kav" data-kat="head" width="128" height="128"></canvas>':""}<b>${i===0&&typeof KAT!=="undefined"&&KAT.name?esc(KAT.name):nm(i)}</b> <i>Katalonan</i><span class="hv">&#10084; ${hp}</span><small>Kalasag: ${p.kal.length} &bull; Alay: ${p.al}/${p.max} &bull; Kamay: ${p.hand.length} &bull; Deck: ${p.deck.length}</small></div>
 <div class="zn"><b class="zt">NILALANG ZONE</b><div class="sl">${cs.join("")}</div></div>
 <div class="hpn${tg?" tgt":""}" onclick="ck('k',${i})" data-i="${i}"><b>KATALONAN</b><span class="hpt">${fil("HP")}: ${hp}</span><div class="ks">${BK.repeat(p.kal.length)||"<small>No Kalasag</small>"}</div></div>`}
 function fit(){if(typeof innerWidth==="undefined")return;const st=$("stage");if(!st||!st.style)return;
@@ -70,7 +70,7 @@ function render(){fit();$("sac").hidden=!(pend&&pend.ty==="sac");$("lug").innerH
  const p0=G.P[0],ph=["al","sum","atk"].map(k=>k===G.ph?"<b>"+PHN[k]+"</b>":PHN[k]).join(" &bull; ");
  $("daypill").innerHTML=G.day?"&#9728; Day":"&#9790; Night";
  $("info").innerHTML=`&#9733; ${G.day?"ARAW (Day)":"GABI (Night)"} &ndash; Round ${G.round} <small>(flips in ${G.left})</small><br><small>${nm(G.t)}: ${ph}</small>`;
- $("s1").innerHTML=half(1);$("s0").innerHTML=half(0);
+ $("s1").innerHTML=half(1);$("s0").innerHTML=half(0);if(typeof katPaint==="function")katPaint();
  const hd=p0.hand,n=hd.length,ov=n>1?Math.max(0,(n*150-830)/(n-1)):0;
  $("hand").innerHTML=hd.map((c,i)=>{const k=i-(n-1)/2;return card(c,{k:"h",dd:"h",cls:c===(pend&&pend.c)?"sel":(pend&&pend.ty==="sh"&&c.t==="N"&&c.c<=pend.lim)?"ok":(cost(c)>p0.al||G.ph!=="sum")?"cant":"",st:`--r:${(k*3).toFixed(1)}deg;--y:${(Math.abs(k)*7).toFixed(0)}px;margin-left:${i?-ov:0}px`})}).join("");
  $("alay").innerHTML=`<svg viewBox="0 0 24 32"><path d="M12 0C12 8 3 12 3 22a9 9 0 0018 0c0-5-3-8-4-12-2 3-3 4-5 4 1-5 1-9 0-14z" fill="#f3a21d"/></svg>Alay<br><span>${p0.al}/${p0.max}</span>`;
