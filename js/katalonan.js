@@ -43,8 +43,7 @@ function layer(g,part,n,color,back){const id=id2(part,n)+(part==="hair"?(back?"-
 function katDraw(cv,head){const g=cv.getContext("2d"),k=KAT;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  if(head)g.setTransform(cv.width/AVATAR.s,0,0,cv.width/AVATAR.s,-AVATAR.x*cv.width/AVATAR.s,-AVATAR.y*cv.width/AVATAR.s);else g.setTransform(cv.width/KW,0,0,cv.height/KH,0,0);
  layer(g,"hair",k.hair,k.hairc,true);layer(g,"body",k.body,k.skin);layer(g,"face",k.face,k.skin);
- if(k.mark)layer(g,"mark",k.mark);
- layer(g,"eyes",k.eyes,k.eyec);layer(g,"brows",k.brows);layer(g,"nose",k.nose);layer(g,"mouth",k.mouth);
+ 
  if(k.beard)layer(g,"beard",k.beard,k.hairc);
  layer(g,"outfit",k.outfit);layer(g,"hair",k.hair,k.hairc,false);
  if(k.head)layer(g,"head",k.head)}
