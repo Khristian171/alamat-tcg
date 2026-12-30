@@ -76,10 +76,10 @@ banahaw:{t:"L",n:"Bundok Banahaw",c:4,x:LG,d:"At the start of your turn, restore
 gubatdiwata:{t:"L",n:"Gubat ng mga Diwata",c:3,x:LG,d:"Your Sinag creatures get +1 ATK.",ni:"Your Sinag creatures ignore their Night penalty."},
 punso:{t:"L",n:"Punso ng Nuno",c:3,x:LG,d:"Your Panangga creatures get +1 HP.",ni:"When an enemy creature attacks one of your Nilalang, deal 1 damage to it."},
 ilog:{t:"L",n:"Ilog ng mga Engkanto",c:3,x:LG,d:"When you play a Nilalang, restore 1 HP to your Katalonan.",ni:"Enemy Orasyon cost 1 more Alay."},
-anitolakas:N("Anito ng Lakas",6,5,5,["Hamon"],{x:"Your Panangga creatures get +1 ATK."},{x:"Your Nilalang get +1 ATK."},{an:1}),
-anitokalikasan:N("Anito ng Kalikasan",5,3,6,["Paghilom"],{ph:3,x:"Paghilom becomes 3."},{a:2,x:"+2 ATK."},{ph:2,an:1}),
-anitoninuno:N("Anito ng mga Ninuno",7,4,7,["Bantay"],{x:"Once per Day, when a friendly Nilalang is destroyed, return it to your Kamay."},{x:"When a friendly Nilalang is destroyed, deal 2 damage to an enemy Nilalang."},{an:1}),
-anitoproteksyon:N("Anito ng Proteksyon",5,2,8,["Panangga","Tibay"],{x:"Your Katalonan takes 1 less damage from each source."},{x:"Your Nilalang take 1 less damage from each source."},{an:1})},
+anitolakas:N("Gabay ng Lakas",6,5,5,["Hamon"],{x:"Your Panangga creatures get +1 ATK."},{x:"Your Nilalang get +1 ATK."},{an:1}),
+anitokalikasan:N("Gabay ng Kalikasan",5,3,6,["Paghilom"],{ph:3,x:"Paghilom becomes 3."},{a:2,x:"+2 ATK."},{ph:2,an:1}),
+anitoninuno:N("Gabay ng mga Ninuno",7,4,7,["Bantay"],{x:"Once per Day, when a friendly Nilalang is destroyed, return it to your Kamay."},{x:"When a friendly Nilalang is destroyed, deal 2 damage to an enemy Nilalang."},{an:1}),
+anitoproteksyon:N("Gabay ng Proteksyon",5,2,8,["Panangga","Tibay"],{x:"Your Katalonan takes 1 less damage from each source."},{x:"Your Nilalang take 1 less damage from each source."},{an:1})},
  /* Lahi of each Nilalang, by card name (a card with a Lahi gets a colored tag and border) */
  lahiOf:{Tikbalang:"Engkanto",Kapre:"Higante",Aswang:"Halimaw",Manananggal:"Halimaw",Tiyanak:"Halimaw",Duwende:"Lamang-Lupa","Nuno sa Punso":"Lamang-Lupa",Sigbin:"Hayop",Batibat:"Engkanto",Santelmo:"Espiritu",Sirena:"Dagat",Siyokoy:"Dagat",Bakunawa:"Dagat",Minokawa:"Hayop",Sarimanok:"Hayop",Tigmamanukan:"Hayop",Bungisngis:"Higante",Amalanhig:"Halimaw",Berberoka:"Higante",Pugot:"Higante",Engkantada:"Engkanto",Diwata:"Engkanto","Maria Makiling":"Engkanto",Mangkukulam:"Mahika",Mambabarang:"Mahika","Wak-wak":"Halimaw",Tiktik:"Halimaw",Ekek:"Halimaw",Dalaketnon:"Engkanto",Alan:"Halimaw",Sarangay:"Engkanto",Laho:"Halimaw",Tambanokano:"Dagat",Buwaya:"Hayop",Berbalang:"Halimaw",Multo:"Espiritu",Kumakatok:"Espiritu",Agta:"Higante",Anggitay:"Engkanto","Ibong Adarna":"Hayop"},
  /* Orasyon border shade by effect: damage/control, healing/protection, buffs, time/summon/recursion */
@@ -109,6 +109,6 @@ anitoproteksyon:N("Anito ng Proteksyon",5,2,8,["Panangga","Tibay"],{x:"Your Kata
  {name:"Araw ng Sinag",c:{sarimanok:3,tigmamanukan:3,anggitay:3,diwata:2,engkantada:2,adarna:2,bungisngis:3,alan:3,sarangay:2,minokawa:2,bilis:2,liwanag:3,pagpapalakas:2,umaga:2,pagpapala:2,alakas:2,gubatdiwata:2}},
  {name:"Gabi Hunters",c:{tikbalang:3,aswang:2,tiyanak:3,sigbin:3,pugot:3,tiktik:3,wakwak:3,siyokoy:3,amalanhig:2,kumakatok:2,gabi:3,dilim:2,apoy:2,lakas:2,alakas:2,banahaw:2}},
  {name:"Bantay ng Kagubatan",c:{kapre:3,duwende:3,nuno:3,dalaketnon:3,tambanokano:3,maria:2,multo:3,agta:2,batibat:2,anitoproteksyon:1,proteksyon:3,pagh:3,tubig:2,pagpigil:2,aproteksyon:2,abuhay:2,punso:1}},
- {name:"Mga Higante at Anito",c:{bakunawa:2,laho:2,berberoka:3,buwaya:3,mangkukulam:2,mambabarang:2,manananggal:3,berbalang:3,anitolakas:1,anitokalikasan:1,anitoninuno:1,sirena:3,ekek:2,wasak:2,hangin:2,pagbawi:2,pagpapatawag:2,aanino:2,ilog:2}}]
+ {name:"Mga Higante at Gabay",c:{bakunawa:2,laho:2,berberoka:3,buwaya:3,mangkukulam:2,mambabarang:2,manananggal:3,berbalang:3,anitolakas:1,anitokalikasan:1,anitoninuno:1,sirena:3,ekek:2,wasak:2,hangin:2,pagbawi:2,pagpapatawag:2,aanino:2,ilog:2}}]
 });
 })();
