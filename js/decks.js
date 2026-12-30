@@ -25,7 +25,7 @@ function dpv(){if(Object.keys(PV).length)return;Object.keys(CARDS).forEach((k,i)
 function dbHtml(){return`<div class="dbh"><b class="dbt">DECK BUILDER</b><span id="dbslots"></span><input id="dbname" maxlength="24" oninput="dbName(this.value)"><span id="dbcount"></span>
 <button onclick="dbClose()">Close</button><button id="dbplay" onclick="dbUse(true)">Use deck &amp; play</button></div>
 <div class="dbb"><div class="dbl"><div class="dbf"><input id="fq" placeholder="Search name" oninput="DF.q=this.value.toLowerCase();dbPool()">
-<select onchange="DF.t=this.value;dbPool()"><option value="">All types</option><option value="N">Nilalang</option><option value="X">Anito</option><option value="O">Orasyon</option><option value="A">Anting-anting</option><option value="L">Sagradong Lugar</option></select>
+<select onchange="DF.t=this.value;dbPool()"><option value="">All types</option><option value="N">Nilalang</option><option value="X">Gabay</option><option value="O">Orasyon</option><option value="A">Anting-anting</option><option value="L">Sagradong Lugar</option></select>
 <select onchange="DF.l=this.value;dbPool()"><option value="">All Lahi</option>${Object.keys(LAHI).map(l=>`<option>${l}</option>`).join("")}<option value="-">No Lahi</option></select>
 <select onchange="DF.c=this.value;dbPool()"><option value="">Any cost</option>${[1,2,3,4,5,6].map(i=>`<option>${i}</option>`).join("")}<option value="7">7+</option></select></div><div id="dbpool"></div></div>
 <div class="dbr"><div id="dbsum"></div><div id="dblist"></div><div class="dbtools"><button onclick="dbFill()">Auto-fill</button><button onclick="dbClear()">Clear</button><button onclick="dbExport()">Export</button><button onclick="dbImport()">Import</button>
@@ -65,7 +65,7 @@ function dbSide(){const c=DB.slots[DB.cur].c,r=dcheck(c);
  const ks=Object.keys(c).filter(k=>c[k]>0&&CARDS[k]).sort((a,b)=>CARDS[a].c-CARDS[b].c||CARDS[a].n.localeCompare(CARDS[b].n));
  const bt={N:0,O:0,A:0,L:0,X:0},cv=[0,0,0,0,0,0,0,0];
  ks.forEach(k=>{const x=CARDS[k];bt[x.an?"X":x.t]+=c[k];cv[Math.min(7,x.c)]+=c[k]});const mx=Math.max(1,...cv);
- $("dbsum").innerHTML=`<div class="dbn${r.ok?" ok":""}">${r.n}/40</div><div class="dbc">Nilalang ${bt.N} &middot; Anito ${bt.X} &middot; Orasyon ${bt.O} &middot; Anting-anting ${bt.A} &middot; Lugar ${bt.L}</div>
+ $("dbsum").innerHTML=`<div class="dbn${r.ok?" ok":""}">${r.n}/40</div><div class="dbc">Nilalang ${bt.N} &middot; Gabay ${bt.X} &middot; Orasyon ${bt.O} &middot; Anting-anting ${bt.A} &middot; Lugar ${bt.L}</div>
 <div class="curve">${[1,2,3,4,5,6,7].map(i=>`<div class="cb"><b>${cv[i]||""}</b><i style="height:${Math.round(cv[i]/mx*40)}px"></i><small>${i===7?"7+":i}</small></div>`).join("")}</div>
 ${r.m.map(x=>`<div class="bad">${x}</div>`).join("")}${r.w.map(x=>`<div class="warn">${x}</div>`).join("")}`;
  $("dblist").innerHTML=ks.map(k=>{const x=CARDS[k],lc=LAHI[x.lahi];return`<div class="dr" onmouseenter="HV&&zm(${PV[k].id})" onmouseleave="HV&&zm(0)"><b class="dc">${x.c}</b><span class="dg" style="background:${lc||"transparent"}"></span><span class="dn">${x.n}</span><span class="dx">&times;${c[k]}</span><button onclick="dbSub('${k}')">&minus;</button><button onclick="dbAdd('${k}')">+</button></div>`}).join("")||"<i>Tap cards on the left to add them.</i>"}

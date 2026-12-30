@@ -43,7 +43,7 @@ async function dropOn(d,u){const rule=dropRule(d,tgtAt(u));
  if(!rule){render();$("hint").textContent=d.kind==="h"&&G.ph!=="sum"?`Cards are played in ${PHN.sum}.`:d.kind==="f"&&G.ph!=="atk"&&!(pend&&pend.ty==="sac")?`Attacks happen in ${PHN.atk}.`:"You cannot drop that there.";return}
  await rule()}
 function initDnD(){
- document.addEventListener("pointerdown",e=>{if(e.button>0||dg)return;const el=e.target.closest?e.target.closest(".fc[data-d]"):null;if(!el||!G||G.over||busy||G.t!==0||resolver)return;
+ document.addEventListener("pointerdown",e=>{if(e.button>0||dg)return;const el=e.target.closest?e.target.closest(".fc[data-d]"):null;if(!el||!G||G.tut||G.over||busy||G.t!==0||resolver)return;
   dg={el,id:+el.dataset.id,kind:el.dataset.d,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId}});
  document.addEventListener("pointermove",e=>{if(!dg||e.pointerId!==dg.pid)return;
   if(!dg.on){const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.hypot(dx,dy)<10)return;
