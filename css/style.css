@@ -209,3 +209,26 @@ body[data-m=p] #decksbtn{position:static;font-size:22px;padding:8px 14px}
 .htitle{left:0;right:0;top:92px}.hchar{height:56%;bottom:22%}.hplay{left:8vw;width:84vw;bottom:136px}
 .hbar{left:8px;right:8px;bottom:8px;flex-wrap:wrap;justify-content:center}#mm .hbar button{flex:1 1 30%;min-width:0;padding:12px 4px;font-size:14px}}
 @media (orientation:landscape) and (max-height:520px){.htitle{font-size:40px}.hplay{bottom:70px}#mm .hplay .big{font-size:26px;padding:10px}#mm .hplay button{padding:9px}#mm .hbar button{padding:8px 10px;min-width:0;font-size:13px}}
+
+/* ---------- tutorial ---------- */
+.tdim{position:fixed;z-index:22;background:rgba(10,5,2,.7)}.tdim.ring{background:transparent;border:3px solid #ffd85a;border-radius:12px;box-shadow:0 0 16px #ffd85a;box-sizing:border-box}
+#ttip{position:fixed;z-index:24;width:min(340px,88vw);background:#2a1608;border:2px solid #e0a93b;border-radius:12px;padding:12px 14px;color:#f6ead6;font:14px/1.45 Georgia,serif;box-shadow:0 8px 24px #000a}
+#ttip b{color:#f0c35a;font-size:17px}#ttip p{margin:6px 0}#ttip button{font:700 15px Georgia,serif;background:#e0a93b;color:#2a1608;border:0;border-radius:8px;padding:7px 18px;cursor:pointer}
+#ttip a{float:right;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:8px}
+body.tut #hand .fc:hover{transform:rotate(var(--r,0deg)) translateY(var(--y,0px))}
+
+/* ---------- effects ---------- */
+.fx-red{outline:4px solid #ff2d2d!important;box-shadow:0 0 22px 8px #ff2d2d!important}
+.fx-gold{outline:4px solid #ffd85a!important;box-shadow:0 0 22px 8px #ffd85a!important}
+.fc.fx-in{animation:fxin .6s ease-out both}@keyframes fxin{from{transform:scale(1.7);opacity:0}to{transform:none;opacity:1}}
+.fc.fx-lunge{animation:fxlunge .45s ease-in-out 3 alternate}@keyframes fxlunge{to{transform:translateY(-14px) scale(1.12)}}
+.fx-shake{animation:fxshake .12s linear 6 alternate}@keyframes fxshake{from{translate:-7px}to{translate:7px}}
+.fx-ghost{position:fixed;z-index:18;pointer-events:none}.fx-ghost>.fc{--cw:100%;width:100%}
+.fx-die{animation:fxdie .9s ease-in forwards}@keyframes fxdie{25%{filter:brightness(2.5) sepia(1) hue-rotate(-40deg)}to{transform:scale(.4) rotate(14deg);opacity:0}}
+.fx-show{z-index:19;animation:fxshow 1.6s forwards}@keyframes fxshow{0%{transform:scale(.4);opacity:0}15%,80%{transform:none;opacity:1}100%{opacity:0}}
+.fx-break-l img,.fx-break-r img{width:100%;height:100%;border-radius:3px;box-shadow:0 0 20px 8px #ff2d2d}
+.fx-break-l{clip-path:polygon(-60% -60%,55% -60%,40% 50%,60% 160%,-60% 160%);animation:fxl 1.4s forwards}
+.fx-break-r{clip-path:polygon(55% -60%,160% -60%,160% 160%,60% 160%,40% 50%);animation:fxr 1.4s forwards}
+@keyframes fxl{0%,45%{transform:scale(2)}100%{transform:translate(-60px,50px) rotate(-50deg) scale(1.5);opacity:0}}
+@keyframes fxr{0%,45%{transform:scale(2)}100%{transform:translate(60px,50px) rotate(50deg) scale(1.5);opacity:0}}
+#fxsay{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:21;pointer-events:none;max-width:90vw;text-align:center;background:#5a0d0df2;border:2px solid #ff6a4d;border-radius:10px;padding:10px 22px;color:#fff;font:700 18px Georgia,serif;opacity:0;transition:opacity .2s}#fxsay.on{opacity:1}
